@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Eyes I Fell For 👁️</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0f0f0f, #1c1c1c);
+  color: white;
+}
+
+.card {
+  background: #111;
+  max-width: 380px;
+  width: 90%;
+  padding: 26px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.6);
+  position: relative;
+  z-index: 1;
+}
+
+h2 {
+  color: #ff4d6d;
+  margin-bottom: 14px;
+}
+
+img {
+  width: 100%;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+.timeline {
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #ddd;
+  margin-top: 10px;
+}
+
+.timeline span {
+  color: #ff4d6d;
+  font-weight: 600;
+}
+
+button {
+  margin-top: 20px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* floating hearts */
+.hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.heart {
+  position: absolute;
+  font-size: 16px;
+  animation: float 8s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) scale(0.7);
+    left: calc(10% + 80% * var(--i));
+  }
+  100% {
+    transform: translateY(-20vh) scale(1.3);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts">
+  <span class="heart">✨</span>
+  <span class="heart">💖</span>
+  <span class="heart">✨</span>
+  <span class="heart">💖</span>
+  <span class="heart">✨</span>
+</div>
+
+<div class="card">
+  <h2>👁️ The Eyes I Fell For 💫</h2>
+
+  <img src="eyes.jpg" alt="The eyes I fell for">
+
+  <div class="timeline">
+    <p><span>First sight:</span> 2017 🌸  
+    A moment I didn’t understand then, but never forgot.</p>
+    <p><span>First talk:</span> 30 • 10 • 2025 💬</p>
+    <p><span>She accepted my proposal:</span> 19 • 11 • 2025 💌</p>
+  </div>
+
+  <a href="question3.html"><button>Next ➜</button></a>
+</div>
+
+<script>
+// page lock: must have done question2
+if(sessionStorage.getItem("q2") !== "done"){
+  window.location.href = "index.html";
+}
+
+// floating hearts random
+document.querySelectorAll(".heart").forEach(h => {
+  h.style.setProperty('--i', Math.random());
+  h.style.animationDelay = `${Math.random() * 6}s`;
+  h.style.fontSize = `${12 + Math.random() * 16}px`;
+});
+</script>
+
+</body>
+</html>

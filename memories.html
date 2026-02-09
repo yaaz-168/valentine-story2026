@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memories 💖</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('hands.jpg') no-repeat center center/cover;
+}
+
+.card {
+  background: rgba(255,255,255,0.9);
+  max-width: 380px;
+  width: 90%;
+  padding: 28px;
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+  text-align: center;
+  z-index: 1;
+  position: relative;
+}
+
+h2 {
+  color: #ff4d6d;
+  margin-bottom: 14px;
+}
+
+p {
+  font-size: 15.5px;
+  color: #444;
+  line-height: 1.7;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+button {
+  margin-top: 20px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff2e55;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  animation: float 7s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-20vh); }
+}
+</style>
+</head>
+<body>
+
+<!-- Hearts -->
+<div class="hearts">
+  <span class="heart">💖</span>
+  <span class="heart">✨</span>
+  <span class="heart">💖</span>
+  <span class="heart">✨</span>
+</div>
+
+<div class="card">
+  <h2>Dear Salma 💖</h2>
+  <p id="typeText"></p>
+  <a href="question2.html"><button id="nextBtn">Next ➜</button></a>
+</div>
+
+<script>
+// 💌 Typing text animation
+const text = `There are some moments in life that quietly stay with us, even when years pass by.
+
+I still remember seeing you long before we ever spoke. You were just a girl in a school dress, walking with your mom and grandma. I was just a kid then, but somehow that moment stayed with me.
+
+Time moved on. I grew up, feelings changed, and without realizing it, you became someone important in my heart.
+
+When you spoke to me for the first time, it was such a small thing — you only asked for my story book. But to me, it felt different. It felt like the beginning of something I couldn’t explain.
+
+There were moments when I felt unsure, moments when hope felt distant, but it never really disappeared. It stayed quietly, patiently.
+
+And then one day, life surprised me in the most beautiful way.
+
+This page isn’t about the past, it’s about how grateful I am for the present — for you, for us, and for the chance to care for you babyyyyyyyyyyyyy 💖`;
+
+let i = 0;
+function typeEffect() {
+  if(i < text.length){
+    document.getElementById("typeText").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 40);
+  }
+}
+typeEffect();
+
+// 💖 Lock page: must have completed Q1
+if(sessionStorage.getItem("q1") !== "done"){
+  window.location.href = "index.html";
+}
+
+// Hearts randomization
+document.querySelectorAll(".heart").forEach(h => {
+  h.style.left = Math.random()*100 + "%";
+  h.style.fontSize = (12 + Math.random()*18) + "px";
+  h.style.animationDelay = Math.random()*5 + "s";
+});
+</script>
+
+</body>
+</html>
